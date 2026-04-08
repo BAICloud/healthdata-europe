@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download Flow Step 1 | HealthData Europe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">HealthData Europe</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="platform.html">Services</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.html" class="btn-demo">Request Demo</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-content prototype-page">
+    <section class="services-intro visible">
+      <h2 class="section-title">Request Clinical Dataset Access</h2>
+      <p class="section-desc">Step 1 of 4: define your search, confirm, then review matched dataset.</p>
+    </section>
+
+    <section class="visible prototype-steps-wrap">
+      <div class="prototype-steps">
+        <div class="prototype-step active"><span>1</span><p>Find Dataset</p></div>
+        <div class="prototype-step"><span>2</span><p>Submit Request</p></div>
+        <div class="prototype-step"><span>3</span><p>Review & DUA</p></div>
+        <div class="prototype-step"><span>4</span><p>Access / Download</p></div>
+      </div>
+    </section>
+
+    <section class="visible prototype-grid" style="grid-template-columns: 1fr; max-width: 860px; margin-left: auto; margin-right: auto;">
+      <article class="prototype-card">
+        <h3>Dataset Discovery</h3>
+
+        <label>Condition area</label>
+        <select>
+          <option>Cardiology</option>
+          <option>Oncology</option>
+          <option>Diabetes</option>
+        </select>
+
+        <label>Country coverage</label>
+        <select>
+          <option>Finland + Sweden</option>
+          <option>EU-wide</option>
+          <option>Single country</option>
+        </select>
+
+        <label>Data modality</label>
+        <select>
+          <option>EHR + Lab</option>
+          <option>Imaging metadata</option>
+          <option>Claims and outcomes</option>
+        </select>
+
+        <div class="cta-buttons" style="justify-content:flex-start; margin-top:1rem;">
+          <button id="confirmSearchBtn" class="btn btn-primary" type="button">Confirm Search</button>
+        </div>
+
+        <div id="searchResultPanel" class="is-hidden" style="display:none; margin-top:1.25rem;">
+          <h3>Matched Dataset</h3>
+          <div class="prototype-status info">HDE-CARDIO-2024-01</div>
+          <ul class="prototype-meta-list">
+            <li>Hospitals: 12</li>
+            <li>Patients: ~210,000</li>
+            <li>Fields: demographics, diagnoses, labs, outcomes</li>
+            <li>Access model: secure workspace + approved export</li>
+          </ul>
+
+          <div class="cta-buttons" style="justify-content:flex-end; margin-top:1rem;">
+            <a id="nextStepBtn" class="btn btn-primary" href="download-step-2.html">Next Step</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer><div class="footer-container"><div class="footer-bottom">© 2025 HealthData Europe</div></div></footer>
+  <script>
+    document.querySelectorAll('section').forEach(s => s.classList.add('visible'));
+    const confirmBtn = document.getElementById('confirmSearchBtn');
+    const resultPanel = document.getElementById('searchResultPanel');
+    confirmBtn.addEventListener('click', () => {
+      resultPanel.classList.remove('is-hidden');
+      resultPanel.style.display = 'block';
+      confirmBtn.textContent = 'Search Confirmed';
+      confirmBtn.setAttribute('disabled', 'disabled');
+    });
+  </script>
+</body>
+</html>
